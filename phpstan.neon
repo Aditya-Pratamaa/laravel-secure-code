@@ -1,0 +1,33 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+    # - phpstan-baseline.neon # Tambahkan setelah generate baseline
+
+parameters:
+    # Folder yang dianalisis
+    paths:
+        - app/
+        - config/
+        - database/
+        - routes/
+
+    # Level analisis (0-9, semakin tinggi semakin strict)
+    level: 5
+
+    # Folder yang dikecualikan
+    excludePaths:
+        - app/Console/Kernel.php (?)
+        - app/Providers/TelescopeServiceProvider.php # Telescope not installed
+        - config/telescope.php # Telescope config not needed
+
+    # Error yang diabaikan (gunakan dengan hati-hati!)
+    ignoreErrors:
+        # Fillable/hidden property type covariance - acceptable difference from parent
+        - '#PHPDoc type (array|list)<#'
+        # onDelete method is available at runtime, PHPStan doesn't recognize it
+        - '#Call to an undefined method Illuminate\\Database\\Schema\\ForeignKeyDefinition::onDelete#'
+        # Nullsafe access pattern - valid usage
+        - '#Using nullsafe property access.*on left side of \?\?#'
+        # View name as string is valid
+        - '#Parameter \#1.*view.*expects view-string#'
+        # Match arm comparison duplicates - acceptable for clarity
+        - '#Match arm comparison.*is always true#'
